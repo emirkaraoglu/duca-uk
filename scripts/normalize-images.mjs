@@ -2,11 +2,13 @@
 // scales the product so its area matches a common target (capped by its longest side),
 // and centres it on a square transparent canvas.
 //
-//   node scripts/normalize-images.mjs            -> product images in place + hero set
+//   node scripts/normalize-images.mjs public/products/drx20/1.webp   -> only the files given, in place
+//   node scripts/normalize-images.mjs                                -> every product image + the hero set
 //
-// Hero images are written to public/site/hero/<name>.webp from the sources listed below.
+// Input can be PNG or WebP with a transparent background; the result is always WebP.
+// Hero images are written to public/site/hero/<name>.webp from the sources listed below (missing ones are skipped).
 import sharp from "sharp";
-import { globSync, mkdirSync } from "node:fs";
+import { existsSync, globSync, mkdirSync } from "node:fs";
 import { rename } from "node:fs/promises";
 
 const AREA = 0.7; // sqrt(w*h) of the product as a share of the canvas side
@@ -28,6 +30,12 @@ async function normalize(src, dest, size) {
   console.log(dest, `${w}x${h} -> ${nw}x${nh} on ${size}`);
 }
 
+const files = process.argv.slice(2);
+if (files.length) {
+  for (const f of files) await normalize(f, f.replace(/\.(png|jpe?g)$/i, ".webp"), 1400);
+  process.exit(0);
+}
+
 const products = globSync("public/products/*/[0-9].webp").sort();
 for (const f of products) await normalize(f, f, 1400);
 
@@ -39,4 +47,7 @@ const hero = {
   tre3l: "public/products/tre3l/1.webp",
 };
 mkdirSync("public/site/hero", { recursive: true });
-for (const [name, src] of Object.entries(hero)) await normalize(src, `public/site/hero/${name}.webp`, 1200);
+for (const [name, src] of Object.entries(hero)) {
+  if (existsSync(src)) await normalize(src, `public/site/hero/${name}.webp`, 1200);
+  else console.log(`skip hero ${name}: ${src} not found`);
+}
