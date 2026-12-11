@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { families } from "@/content/products";
-import { contact, infoLinks, policyLinks, productRangePdf, social } from "@/content/site";
+import { contact, infoLinks, policyLinks, productRangePdf, site, social } from "@/content/site";
 import { Logo } from "./Logo";
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from "./Icons";
 import { OrderButton } from "./OrderButton";
@@ -91,7 +91,7 @@ export function Footer() {
               {year}© <strong className="text-white">DUCA®</strong>. DUCA is a brand of Worimex Co.
             </p>
             <p>
-              www.duca-pumps.co.uk is operated by {contact.company}, the UK distributor of DUCA pumps. Registered in England
+              {site.host} is operated by {contact.company}, the UK distributor of DUCA pumps. Registered in England
               No. {contact.companyNumber}. VAT {contact.vat}.
             </p>
           </div>

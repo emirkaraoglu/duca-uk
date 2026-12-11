@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { contact } from "@/content/site";
+import { contact, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy & Cookies",
-  description: "How www.duca-pumps.co.uk handles personal data and cookies.",
+  description: `How ${site.host} handles personal data and cookies.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy & Cookies" lead="This site does not set cookies and does not collect personal data through forms." note="Last updated 11 December 2026.">
       <h2>Who we are</h2>
       <p>
-        www.duca-pumps.co.uk is operated by {contact.company}, {contact.addressLines.join(", ")} (registered in England No.{" "}
+        {site.host} is operated by {contact.company}, {contact.addressLines.join(", ")} (registered in England No.{" "}
         {contact.companyNumber}), the UK distributor of DUCA pumps. {contact.company} is the data controller for this site.
       </p>
 

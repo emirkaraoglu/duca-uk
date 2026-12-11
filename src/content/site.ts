@@ -2,9 +2,14 @@
 
 export const SECON_PORTAL_URL = "https://www.seconrenewables.com/collections/duca-pumps";
 
+/** Public address of the site, set with SITE_URL at build time (no trailing slash). */
+const url = (process.env.SITE_URL || "https://www.duca-pumps.co.uk").replace(/\/+$/, "");
+
 export const site = {
   name: "DUCA UK",
-  url: "https://www.duca-pumps.co.uk",
+  url,
+  /** Host name as shown in text, e.g. "www.duca-pumps.co.uk". */
+  host: new URL(url).host,
   description:
     "DUCA ERP circulators, home booster, re-circulation and drainage pumps for the UK. Designed and made in Türkiye, stocked and supplied in the UK by Secon Solar Ltd.",
 };
