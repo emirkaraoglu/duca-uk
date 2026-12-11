@@ -2,7 +2,10 @@
 
 DUCA'nın İngiltere sitesi. Next.js 16 ile yazıldı ve Docker imajı olarak Coolify'da yayınlanıyor.
 
+- **Canlı site:** https://ducapump.co.uk. www ve http adresleri buraya yönlenir.
 - **Önizleme:** https://duca-uk.vercel.app. Yalnız gösterim için; Google'a kapalı.
+
+> **Dikkat:** `main` branch'ine yapılan her push birkaç dakika içinde doğrudan **canlı** siteye çıkar. Test edilmemiş kodu `main`'e göndermeyin; değişikliği önce yerelde (`npm run build`) deneyin.
 - **Sipariş:** sitede sepet yok. "Order via Secon" düğmesi Secon'un portalına gider. Satıcı Secon Solar Ltd.
 
 ## Yayın (Coolify)
@@ -25,6 +28,8 @@ DUCA'nın İngiltere sitesi. Next.js 16 ile yazıldı ve Docker imajı olarak Co
 ### Ortam değişkenleri
 
 Değişkenlerin ikisi de **build sırasında** gerekir; Coolify'da "Build Variable" olarak işaretlenmeli. Sayfalar build sırasında hazırlandığı için bu değerleri yalnız çalışma anında vermek işe yaramaz.
+
+Canlıda kullanılan değerler: `SITE_URL=https://ducapump.co.uk`, `SITE_LIVE=1`. Bu ikisinden biri değişecekse IT'ye haber verin; build değişkeni oldukları için sunucuda yeniden build gerekir.
 
 | Ad | Ne işe yarar | Değer |
 |---|---|---|
